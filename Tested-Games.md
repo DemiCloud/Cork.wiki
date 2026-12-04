@@ -27,6 +27,6 @@ level, version, date and tester. Record what broke in Notes.
 
 ## Adding a test
 
-Tester is a handle (the git author name), not a real name. Cork version is
+Tester is the tester's git author name (contributor handle), so questions and issues can be traced to them. Not a real name unless that is what their git config says. Cork version is
 the commit hash the test ran on. Test with the `.dosz` the game is packed
 in, headless via doszer's probe where possible.
