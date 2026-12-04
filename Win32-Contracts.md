@@ -1,0 +1,50 @@
+# Win32 contracts
+
+A *contract* is a DLL's exported API that cork implements as built-ins in
+the loader (`src/loader`). Scope comes from data: a function exists because a
+measured game imports it (`data/census`), not because Windows has it.
+
+| Status | Meaning |
+|---|---|
+| Done | Every function the measured games import is implemented |
+| In progress | Partly implemented; more is added as games are measured |
+| Not done | Wanted, nothing yet |
+| Won't do | Out of scope; the link gives the reason |
+
+"Done" is relative to the measured games (2 so far), not to Windows 98.
+Function counts are entries in the loader's tables, as of 2026-12-04.
+
+## Implemented
+
+| Contract | Status | Functions | Notes |
+|---|---|---|---|
+| KERNEL32 | In progress | ~170 | memory, files, modules, threads, sync, time, strings |
+| USER32 | In progress | ~123 | windows, messages, timers, dialogs, input |
+| GDI32 | In progress | ~59 | |
+| WINMM | In progress | ~39 | timers, waveOut, MIDI/mixer subset |
+| DDRAW | In progress | 2 exports | `DirectDrawCreate` plus the COM objects behind it |
+| DSOUND | In progress | 2 exports | `DirectSoundCreate` plus the COM objects behind it; software mixer |
+| SHELL32 | In progress | 3 | |
+| ADVAPI32 | Done | 14 | |
+| CRTDLL | Done | 20 | |
+| VERSION | Done | 3 | |
+| COMDLG32 | Done | 2 | |
+| WSOCK32 | Done | stubs | every call fails by design; see [Won't do](Wont-Do#networking) |
+
+## Not done
+
+| Contract | Notes |
+|---|---|
+| DINPUT | DirectInput |
+| DDRAW (deeper) | surfaces/palettes/clippers beyond what games call |
+| MSVCRT | only CRTDLL so far |
+| COMCTL32 | common controls |
+| OLE32 / OLEAUT32 | COM runtime |
+| D3D / DPLAY / DMUSIC | no measured game needs them yet |
+
+## Won't do
+
+| Contract | Reason |
+|---|---|
+| Win16 (KERNEL/USER/GDI, NE executables) | [deferred](Wont-Do#win16) |
+| Real networking (WS2_32, working WSOCK32) | [no network](Wont-Do#networking) |
