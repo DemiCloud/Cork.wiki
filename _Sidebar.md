@@ -1,3 +1,4 @@
 - [Home](Home)
 - [Win32 contracts](Win32-Contracts)
+- [Tested games](Tested-Games)
 - [Won't do](Wont-Do)
