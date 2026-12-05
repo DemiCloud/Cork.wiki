@@ -19,10 +19,10 @@ Function counts are entries in the loader's tables, as of 2026-12-04.
 | Contract | Status | Functions | Notes |
 |---|---|---|---|
 | KERNEL32 | In progress | ~170 | memory, files, modules, threads, sync, time, strings |
-| USER32 | In progress | ~123 | windows, messages, timers, dialogs, input |
-| GDI32 | In progress | ~59 | |
-| WINMM | In progress | ~39 | timers, waveOut, MIDI/mixer subset |
-| DDRAW | In progress | 2 exports | `DirectDrawCreate` plus the COM objects behind it |
+| USER32 | In progress | ~140 | windows, messages, timers, dialogs, input, button check state, cursors from PE resources |
+| GDI32 | In progress | ~68 | solid brushes, pens, DIB sections, basic shapes |
+| WINMM | In progress | ~39+ | timers, waveOut, MIDI/mixer subset; no-device stubs for joystick, aux, MIDI out, mixer, waveIn |
+| DDRAW | In progress | 2 exports | `DirectDrawCreate` plus the COM objects behind it; IDirectDrawClipper (clip list) |
 | DSOUND | In progress | 2 exports | `DirectSoundCreate` plus the COM objects behind it; software mixer |
 | SHELL32 | In progress | 3 | |
 | ADVAPI32 | Done | 14 | |
@@ -36,7 +36,7 @@ Function counts are entries in the loader's tables, as of 2026-12-04.
 | Contract | Notes |
 |---|---|
 | DINPUT | DirectInput |
-| DDRAW (deeper) | surfaces/palettes/clippers beyond what games call |
+| DDRAW (deeper) | overlays, attached surfaces, EnumSurfaces, Duplicate beyond what games call |
 | MSVCRT | only CRTDLL so far |
 | COMCTL32 | common controls |
 | OLE32 / OLEAUT32 | COM runtime |
