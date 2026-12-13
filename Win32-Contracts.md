@@ -18,12 +18,13 @@ Function counts are entries in the loader's tables, as of 2026-12-04.
 
 | Contract | Status | Functions | Notes |
 |---|---|---|---|
-| KERNEL32 | In progress | ~170 | memory, files, modules, threads, sync, time, strings |
-| USER32 | In progress | ~140 | windows, messages, timers, dialogs, input, button check state, cursors from PE resources |
+| KERNEL32 | In progress | ~170 | memory (VirtualAlloc/Protect/Lock), files, modules, threads, sync, time (incl. DOS date/time conversion), strings, console stubs |
+| USER32 | In progress | ~140 | windows, messages, timers, dialogs, input, button check state, cursors from PE resources, GetCursor |
 | GDI32 | In progress | ~68 | solid brushes, pens, DIB sections, basic shapes |
 | WINMM | In progress | ~39+ | timers, waveOut, MIDI/mixer subset; no-device stubs for joystick, aux, MIDI out, mixer, waveIn |
 | DDRAW | In progress | 2 exports | `DirectDrawCreate` plus the COM objects behind it; IDirectDrawClipper (clip list) |
 | DSOUND | In progress | 2 exports | `DirectSoundCreate` plus the COM objects behind it; software mixer |
+| DINPUT | In progress | 1 export | `DirectInputCreateA`, IDirectInputA, system keyboard and mouse devices (DirectX 5 layout); state from the loader's key table and accumulated mouse delta; buffered data always empty; joysticks fail to create |
 | SHELL32 | In progress | 3 | |
 | ADVAPI32 | Done | 14 | |
 | CRTDLL | Done | 20 | |
@@ -35,7 +36,7 @@ Function counts are entries in the loader's tables, as of 2026-12-04.
 
 | Contract | Notes |
 |---|---|
-| DINPUT | DirectInput |
+| DINPUT (deeper) | joysticks and other devices, buffered data, IDirectInput2 and later |
 | DDRAW (deeper) | overlays, attached surfaces, EnumSurfaces, Duplicate beyond what games call |
 | MSVCRT | only CRTDLL so far |
 | COMCTL32 | common controls |
